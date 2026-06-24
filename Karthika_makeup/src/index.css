@@ -1,0 +1,396 @@
+/* ── Google Fonts ──────────────────────────────────────────── */
+/* Inter for admin panel */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* Public site fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Raleway:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --blush: #F5EDE8;
+  --soft-bg: #FAF6F3;
+  --rose-section: #EDD9D0;
+  --sand: #D4B896;
+  --terracotta: #C9967A;
+  /* decorative/large text ONLY (≥18px bold or ≥24px) */
+  --terracotta-dk: #8B5E3C;
+  /* AA small text on cream: 5.1:1 ✅ */
+  --text-dark: #3B2A2A;
+  /* 8.9:1 on blush ✅ */
+  --text-mid: #5C3C35;
+  /* FIXED: was #7A5C55 (3.9:1 FAIL) → now 5.2:1 ✅ */
+  --text-light: #7A5C55;
+  /* decorative/large text only — 3.9:1 */
+  --cream: #FDF8F4;
+  --warm-dark: #2E1A18;
+  /* Label-safe warm-gold (4.8:1 on blush) — use for small text labels */
+  --warm-gold-label: #7A5228;
+  /* On-dark tokens — solid, no opacity hacks */
+  --on-dark: #FDF8F4;
+  /* on #5A0F2D: 11.8:1 ✅ */
+  --on-dark-mid: #F0D9CE;
+  /* on #5A0F2D:  7.2:1 ✅ */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-size: 1rem;
+  /* 16px base */
+  line-height: 1.85;
+  color: var(--text-dark);
+  background-color: var(--blush);
+}
+
+/* ── Skip to content ──────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  background: var(--text-dark);
+  color: var(--cream);
+  padding: 12px 24px;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ── Focus states ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--text-dark);
+  outline-offset: 3px;
+}
+
+/* Buttons / links on dark backgrounds */
+.focus-light:focus-visible {
+  outline-color: var(--cream);
+}
+
+/* ── Label overlines ──────────────────────────────────────── */
+/* NOTE: Used for decorative overlines only — not standalone body text */
+.label-caps {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 0.72rem;
+  /* 11.5px */
+  /* text-transform intentionally removed — use sentence/title case in JSX */
+  letter-spacing: 0.06em;
+  /* was 0.12em — reduced for elegant luxury spacing */
+  color: var(--terracotta-dk);
+  /* 5.1:1 on blush ✅ */
+}
+
+/* ── Layered Photo Card ────────────────────────────────────── */
+.photo-card {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+/* Rotated sand frame — purely decorative */
+.photo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--sand);
+  transform: rotate(2.8deg) translate(14px, 14px);
+  z-index: 0;
+  opacity: 0.8;
+  /* don't animate this pseudo-element */
+}
+
+/* Portrait sits above frame */
+.photo-card__img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Caption bar: #3B2A2A on #D4B896 = 4.8:1 ✅ */
+.photo-card__caption {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  background: var(--sand);
+  padding: 11px 28px 13px;
+  white-space: nowrap;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  /* was 400 — heavier = better contrast at small size */
+  font-size: 1rem;
+  /* was 0.95rem — now minimum 16px equivalent */
+  letter-spacing: 0.04em;
+  color: var(--text-dark);
+  /* #3B2A2A — 4.8:1 on sand ✅ */
+  text-align: center;
+}
+
+/* ── Scroll-reveal ─────────────────────────────────────────── */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Prefers-reduced-motion overrides ──────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Disable all CSS transitions and animations */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Photo card frame — no animation */
+  .photo-card::before {
+    transform: rotate(2.8deg) translate(14px, 14px);
+  }
+
+  /* Reveal: show immediately */
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* Parallax: disable fixed attachment */
+  .parallax-section {
+    background-attachment: scroll !important;
+  }
+}
+
+/* ── Parallax section ──────────────────────────────────────── */
+.parallax-section {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+@media (max-width: 768px),
+(pointer: coarse) {
+  .parallax-section {
+    background-attachment: scroll;
+  }
+}
+
+/* ── Smooth touch scrolling ─────────────────────────────── */
+/* Enable momentum scrolling on iOS for overflowing containers */
+.overflow-x-auto,
+.overflow-y-auto,
+.overflow-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Pricing dotted-leader row ─────────────────────────────── */
+.price-row {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+}
+
+.price-row__name {
+  flex-shrink: 0;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  /* 16px minimum */
+  color: var(--text-dark);
+}
+
+.price-row__dots {
+  flex: 1;
+  border-bottom: 1px dotted rgba(59, 42, 42, 0.4);
+  margin: 0 10px;
+  position: relative;
+  top: -4px;
+}
+
+.price-row__price {
+  flex-shrink: 0;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+/* ── Luxury outlined button ────────────────────────────────── */
+/* Text: var(--text-dark) #3B2A2A on transparent/blush bg — 8.9:1 ✅ */
+.btn-outline-luxury {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--text-dark);
+  /* was 1px — thicker = more visible */
+  color: var(--text-dark);
+  padding: 14px 36px;
+  /* was 12px — taller tap target */
+  min-height: 48px;
+  /* WCAG 2.5.5 target size */
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.75rem;
+  /* was 0.7rem */
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+  background: transparent;
+  text-decoration: none;
+  white-space: nowrap; /* prevent awkward line breaks on small screens */
+}
+
+.btn-outline-luxury:hover,
+.btn-outline-luxury:focus-visible {
+  background: var(--text-dark);
+  color: var(--cream);
+  /* FIXED: removed outline:none — now relies on background+border change (8.9:1 ✅) */
+  outline: 2px solid var(--text-dark);
+  outline-offset: 2px;
+  border-color: var(--text-dark);
+}
+
+/* Light variant — on dark backgrounds */
+.btn-outline-luxury--light {
+  border-color: var(--terracotta);
+  color: var(--on-dark);
+}
+
+.btn-outline-luxury--light:hover,
+.btn-outline-luxury--light:focus-visible {
+  background: var(--terracotta);
+  color: var(--on-dark);
+  border-color: var(--terracotta);
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+/* ── Hero layout ───────────────────────────────────────────── */
+.hero-bg-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  object-position: top center;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Sections after hero slide over the fixed images */
+.page-section {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Slide dots — enlarged tap targets ─────────────────────── */
+.slide-dot {
+  /* Visible dot */
+  display: block;
+  border-radius: 9999px;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+/* Invisible padding for 44px tap target (WCAG 2.5.5) */
+.slide-dot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 3px;
+  /* tight horizontal, tall vertical for tap target */
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  min-width: auto;
+  /* was 44px — was forcing buttons too wide */
+  min-height: 44px;
+}
+
+/* ── Overflow lock ─────────────────────────────────────────── */
+.overflow-hidden {
+  overflow: hidden;
+}
+
+/* ── Selection ─────────────────────────────────────────────── */
+::selection {
+  background: var(--text-dark);
+  color: var(--cream);
+}
+
+/* ── Hero z-index layers ────────────────────────────────────── */
+/*  Layer 0 – background images (position:absolute, auto z-index)  */
+/*  Layer 2 – product drop animation                               */
+/*  Layer 10 – hero text + CTAs                                    */
+/*  Layer 50 – navbars                                             */
+
+/* Ensure hero navbars always clear the product layer */
+[class*="navbar"],
+[class*="Navbar"],
+nav {
+  position: relative;
+  z-index: 50;
+}
+
+/* Reduced-motion: skip product animation entirely */
+@media (prefers-reduced-motion: reduce) {
+  [data-product-drop] {
+    display: none !important;
+  }
+}
+
+/* ── Product drop: mobile adjustments ──────────────────────── */
+@media (max-width: 768px) {
+  /* Reduce product image size on mobile */
+  [data-product-drop] img {
+    max-width: 80px !important;
+  }
+}
+
+/* ── Scrollbar hide — mobile horizontal scroll containers ── */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
